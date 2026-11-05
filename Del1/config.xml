@@ -4,8 +4,9 @@
     "https://checkstyle.org/dtds/configuration_1_3.dtd">
 
 <module name="Checker">
-    <property name="severity" value="info"/>
     <module name="TreeWalker">
-        <module name="edu.wsu.checks.SemiColonCheck"/>
+        <module name="edu.wsu.checks.CommentCountCheck"/>
+        <module name="edu.wsu.checks.LoopCountCheck"/>
+        <module name="edu.wsu.checks.AntiHungarianCheck"/>
     </module>
 </module>
