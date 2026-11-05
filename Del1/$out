@@ -1,0 +1,38 @@
+The following files have been resolved:
+   com.puppycrawl.tools:checkstyle:jar:10.21.4:compile -- module com.puppycrawl.tools.checkstyle [auto]
+   info.picocli:picocli:jar:4.7.6:compile -- module info.picocli
+   org.antlr:antlr4-runtime:jar:4.13.2:compile -- module org.antlr.antlr4.runtime [auto]
+   commons-beanutils:commons-beanutils:jar:1.10.1:compile -- module org.apache.commons.beanutils
+   commons-collections:commons-collections:jar:3.2.2:compile -- module commons.collections (auto)
+   com.google.guava:guava:jar:33.4.0-jre:compile -- module com.google.common [auto]
+   com.google.guava:failureaccess:jar:1.0.2:compile -- module com.google.common.util.concurrent.internal [auto]
+   com.google.guava:listenablefuture:jar:9999.0-empty-to-avoid-conflict-with-guava:compile -- module listenablefuture (auto)
+   com.google.code.findbugs:jsr305:jar:3.0.2:compile -- module jsr305 (auto)
+   com.google.errorprone:error_prone_annotations:jar:2.36.0:compile -- module com.google.errorprone.annotations
+   com.google.j2objc:j2objc-annotations:jar:3.0.0:compile -- module com.google.j2objc.annotations
+   org.reflections:reflections:jar:0.10.2:compile -- module org.reflections [auto]
+   org.javassist:javassist:jar:3.28.0-GA:compile -- module javassist (auto)
+   org.slf4j:slf4j-api:jar:1.7.32:compile -- module org.slf4j [auto]
+   net.sf.saxon:Saxon-HE:jar:12.5:compile -- module Saxon.HE (auto)
+   org.xmlresolver:xmlresolver:jar:5.2.2:compile -- module org.xmlresolver.xmlresolver [auto]
+   org.apache.httpcomponents.client5:httpclient5:jar:5.1.3:runtime -- module org.apache.httpcomponents.client5.httpclient5 [auto]
+   org.apache.httpcomponents.core5:httpcore5-h2:jar:5.1.3:runtime -- module org.apache.httpcomponents.core5.httpcore5.h2 [auto]
+   commons-codec:commons-codec:jar:1.15:runtime -- module org.apache.commons.codec [auto]
+   org.apache.httpcomponents.core5:httpcore5:jar:5.1.3:runtime -- module org.apache.httpcomponents.core5.httpcore5 [auto]
+   org.xmlresolver:xmlresolver:jar:data:5.2.2:compile -- module org.xmlresolver.xmlresolver_data [auto]
+   org.checkerframework:checker-qual:jar:3.48.4:compile -- module org.checkerframework.checker.qual
+   org.apache.maven.doxia:doxia-core:jar:1.12.0:compile -- module doxia.core (auto)
+   org.apache.maven.doxia:doxia-sink-api:jar:1.12.0:compile -- module doxia.sink.api (auto)
+   org.apache.maven.doxia:doxia-logging-api:jar:1.12.0:compile -- module doxia.logging.api (auto)
+   org.codehaus.plexus:plexus-utils:jar:3.3.0:compile -- module plexus.utils (auto)
+   org.codehaus.plexus:plexus-container-default:jar:2.1.0:compile
+   org.codehaus.plexus:plexus-classworlds:jar:2.6.0:compile -- module plexus.classworlds (auto)
+   org.apache.xbean:xbean-reflect:jar:3.7:compile -- module xbean.reflect (auto)
+   org.codehaus.plexus:plexus-component-annotations:jar:2.1.0:compile -- module plexus.component.annotations (auto)
+   org.apache.commons:commons-lang3:jar:3.8.1:compile -- module org.apache.commons.lang3 [auto]
+   org.apache.commons:commons-text:jar:1.3:compile -- module org.apache.commons.text [auto]
+   org.apache.httpcomponents:httpclient:jar:4.5.13:compile -- module org.apache.httpcomponents.httpclient [auto]
+   commons-logging:commons-logging:jar:1.2:compile -- module commons.logging (auto)
+   org.apache.httpcomponents:httpcore:jar:4.4.14:compile -- module org.apache.httpcomponents.httpcore [auto]
+   org.apache.maven.doxia:doxia-module-xdoc:jar:1.12.0:compile -- module doxia.module.xdoc (auto)
+
