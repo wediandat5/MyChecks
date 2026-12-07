@@ -5,6 +5,12 @@
 
 <module name="Checker">
     <module name="TreeWalker">
+        <module name="edu.wsu.checks.OperandCountCheck">
+            <property name="severity" value="info"/>
+        </module>
+        <module name="edu.wsu.checks.OperatorCountCheck">
+            <property name="severity" value="info"/>
+        </module>
 
         <module name="edu.wsu.checks.CommentCountCheck">
             <property name="severity" value="info"/>
