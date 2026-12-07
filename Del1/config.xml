@@ -5,8 +5,22 @@
 
 <module name="Checker">
     <module name="TreeWalker">
-        <module name="edu.wsu.checks.CommentCountCheck"/>
-        <module name="edu.wsu.checks.LoopCountCheck"/>
-        <module name="edu.wsu.checks.AntiHungarianCheck"/>
+
+        <module name="edu.wsu.checks.CommentCountCheck">
+            <property name="severity" value="info"/>
+        </module>
+
+        <module name="edu.wsu.checks.LoopCountCheck">
+            <property name="severity" value="info"/>
+        </module>
+
+        <module name="edu.wsu.checks.CommentLineCountCheck">
+            <property name="severity" value="info"/>
+        </module>
+
+        <module name="edu.wsu.checks.AntiHungarianCheck">
+            <property name="severity" value="warning"/>
+        </module>
+
     </module>
 </module>
