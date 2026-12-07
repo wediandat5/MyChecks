@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CommentLineCountCheck.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Del1</a> &gt; <a href="index.source.html" class="el_package">edu.wsu.checks</a> &gt; <span class="el_source">CommentLineCountCheck.java</span></div><h1>CommentLineCountCheck.java</h1><pre class="source lang-java linenums">
+package edu.wsu.checks;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
+import com.puppycrawl.tools.checkstyle.api.DetailAST;
+import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+
+<span class="fc" id="L11">public class CommentLineCountCheck extends AbstractCheck {</span>
+
+<span class="fc" id="L13">    private final Set&lt;Integer&gt; commentLines = new HashSet&lt;&gt;();</span>
+
+    @Override
+    public int[] getDefaultTokens() {
+<span class="fc" id="L17">        return new int[] {</span>
+            TokenTypes.SINGLE_LINE_COMMENT,
+            TokenTypes.BLOCK_COMMENT_BEGIN
+        };
+    }
+
+    @Override
+    public int[] getAcceptableTokens() {
+<span class="fc" id="L25">        return getDefaultTokens();</span>
+    }
+
+    @Override
+    public int[] getRequiredTokens() {
+<span class="fc" id="L30">        return getDefaultTokens();</span>
+    }
+
+    @Override
+    public boolean isCommentNodesRequired() {
+<span class="fc" id="L35">        return true;</span>
+    }
+
+    @Override
+    public void beginTree(DetailAST rootAST) {
+<span class="fc" id="L40">        commentLines.clear();</span>
+<span class="fc" id="L41">    }</span>
+
+    @Override
+    public void visitToken(DetailAST ast) {
+
+<span class="fc" id="L46">        int startLine = ast.getLineNo();</span>
+
+<span class="fc bfc" id="L48" title="All 2 branches covered.">        if (ast.getType() == TokenTypes.SINGLE_LINE_COMMENT) {</span>
+<span class="fc" id="L49">            commentLines.add(startLine);</span>
+        } else {
+<span class="fc" id="L51">            DetailAST end = ast.findFirstToken(</span>
+                TokenTypes.BLOCK_COMMENT_END);
+
+<span class="fc bfc" id="L54" title="All 2 branches covered.">            int endLine = end == null</span>
+<span class="fc" id="L55">                ? startLine : end.getLineNo();</span>
+
+<span class="fc bfc" id="L57" title="All 2 branches covered.">            for (int line = startLine; line &lt;= endLine; line++) {</span>
+<span class="fc" id="L58">                commentLines.add(line);</span>
+            }
+        }
+<span class="fc" id="L61">    }</span>
+
+    @Override
+    public void finishTree(DetailAST rootAST) {
+<span class="fc" id="L65">        log(1, &quot;comment.lines.count&quot;, commentLines.size());</span>
+<span class="fc" id="L66">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

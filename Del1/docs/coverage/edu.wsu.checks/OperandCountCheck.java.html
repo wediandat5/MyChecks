@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>OperandCountCheck.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Del1</a> &gt; <a href="index.source.html" class="el_package">edu.wsu.checks</a> &gt; <span class="el_source">OperandCountCheck.java</span></div><h1>OperandCountCheck.java</h1><pre class="source lang-java linenums">package edu.wsu.checks;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
+import com.puppycrawl.tools.checkstyle.api.DetailAST;
+import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+
+<span class="fc" id="L10">public class OperandCountCheck extends AbstractCheck {</span>
+
+	private int operandCount;
+<span class="fc" id="L13">	private final Set&lt;String&gt; distinctOperands = new HashSet&lt;&gt;();</span>
+
+	@Override
+	public int[] getDefaultTokens() {
+<span class="fc" id="L17">		return new int[] { TokenTypes.IDENT, TokenTypes.NUM_INT, TokenTypes.NUM_LONG, TokenTypes.NUM_FLOAT,</span>
+				TokenTypes.NUM_DOUBLE, TokenTypes.STRING_LITERAL, TokenTypes.CHAR_LITERAL, TokenTypes.LITERAL_TRUE,
+				TokenTypes.LITERAL_FALSE, TokenTypes.LITERAL_NULL };
+	}
+
+	@Override
+	public int[] getAcceptableTokens() {
+<span class="fc" id="L24">		return getDefaultTokens();</span>
+	}
+
+	@Override
+	public int[] getRequiredTokens() {
+<span class="fc" id="L29">		return getDefaultTokens();</span>
+	}
+
+	@Override
+	public void beginTree(DetailAST rootAST) {
+<span class="fc" id="L34">		operandCount = 0;</span>
+<span class="fc" id="L35">		distinctOperands.clear();</span>
+<span class="fc" id="L36">	}</span>
+
+	@Override
+	public void visitToken(DetailAST ast) {
+
+<span class="fc bfc" id="L41" title="All 2 branches covered.">		if (ast.getType() == TokenTypes.IDENT) {</span>
+<span class="fc" id="L42">			DetailAST parent = ast.getParent();</span>
+
+<span class="fc bfc" id="L44" title="All 2 branches covered.">			if (parent == null) {</span>
+<span class="fc" id="L45">				return;</span>
+			}
+
+<span class="fc bfc" id="L48" title="All 2 branches covered.">			switch (parent.getType()) {</span>
+			case TokenTypes.CLASS_DEF:
+			case TokenTypes.INTERFACE_DEF:
+			case TokenTypes.ENUM_DEF:
+			case TokenTypes.METHOD_DEF:
+			case TokenTypes.CTOR_DEF:
+			case TokenTypes.PACKAGE_DEF:
+			case TokenTypes.IMPORT:
+			case TokenTypes.STATIC_IMPORT:
+			case TokenTypes.TYPE:
+<span class="fc" id="L58">				return;</span>
+
+			default:
+				break;
+			}
+
+<span class="fc bfc" id="L64" title="All 2 branches covered.">			for (DetailAST ancestor = parent; ancestor != null; ancestor = ancestor.getParent()) {</span>
+
+<span class="fc" id="L66">				int type = ancestor.getType();</span>
+
+<span class="fc bfc" id="L68" title="All 8 branches covered.">				if (type == TokenTypes.IMPORT || type == TokenTypes.STATIC_IMPORT || type == TokenTypes.PACKAGE_DEF</span>
+						|| type == TokenTypes.TYPE) {
+<span class="fc" id="L70">					return;</span>
+				}
+			}
+		}
+
+<span class="fc" id="L75">		operandCount++;</span>
+<span class="fc" id="L76">		distinctOperands.add(ast.getText());</span>
+<span class="fc" id="L77">	}</span>
+
+	public int getOperandCount() {
+<span class="fc" id="L80">		return operandCount;</span>
+	}
+
+	public int getDistinctOperandCount() {
+<span class="fc" id="L84">		return distinctOperands.size();</span>
+	}
+
+	@Override
+	public void finishTree(DetailAST rootAST) {
+<span class="fc" id="L89">		log(1, &quot;operand.count&quot;, operandCount);</span>
+<span class="fc" id="L90">		log(1, &quot;distinct.operand.count&quot;, distinctOperands.size());</span>
+<span class="fc" id="L91">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>OperatorCountCheck.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Del1</a> &gt; <a href="index.source.html" class="el_package">edu.wsu.checks</a> &gt; <span class="el_source">OperatorCountCheck.java</span></div><h1>OperatorCountCheck.java</h1><pre class="source lang-java linenums">package edu.wsu.checks;
+import java.util.HashSet;
+import java.util.Set;
+
+import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
+import com.puppycrawl.tools.checkstyle.api.DetailAST;
+import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+
+<span class="fc" id="L9">public class OperatorCountCheck extends AbstractCheck {</span>
+
+	private int operatorCount;
+<span class="fc" id="L12">	private final Set&lt;Integer&gt; distinctOperators = new HashSet&lt;&gt;();</span>
+
+    @Override
+    public int[] getDefaultTokens() {
+<span class="fc" id="L16">        return new int[] {</span>
+            TokenTypes.PLUS,
+            TokenTypes.MINUS,
+            TokenTypes.STAR,
+            TokenTypes.DIV,
+            TokenTypes.MOD,
+
+            TokenTypes.ASSIGN,
+            TokenTypes.PLUS_ASSIGN,
+            TokenTypes.MINUS_ASSIGN,
+            TokenTypes.STAR_ASSIGN,
+            TokenTypes.DIV_ASSIGN,
+            TokenTypes.MOD_ASSIGN,
+
+            TokenTypes.EQUAL,
+            TokenTypes.NOT_EQUAL,
+            TokenTypes.LT,
+            TokenTypes.LE,
+            TokenTypes.GT,
+            TokenTypes.GE,
+
+            TokenTypes.LAND,
+            TokenTypes.LOR,
+            TokenTypes.LNOT,
+
+            TokenTypes.INC,
+            TokenTypes.DEC,
+            TokenTypes.POST_INC,
+            TokenTypes.POST_DEC,
+
+            TokenTypes.BAND,
+            TokenTypes.BOR,
+            TokenTypes.BXOR,
+            TokenTypes.BNOT,
+
+            TokenTypes.SL,
+            TokenTypes.SR,
+            TokenTypes.BSR,
+
+            TokenTypes.BAND_ASSIGN,
+            TokenTypes.BOR_ASSIGN,
+            TokenTypes.BXOR_ASSIGN,
+            TokenTypes.SL_ASSIGN,
+            TokenTypes.SR_ASSIGN,
+            TokenTypes.BSR_ASSIGN,
+
+            TokenTypes.UNARY_PLUS,
+            TokenTypes.UNARY_MINUS,
+            TokenTypes.QUESTION,
+            TokenTypes.LITERAL_INSTANCEOF
+        };
+    }
+
+    @Override
+    public int[] getAcceptableTokens() {
+<span class="fc" id="L71">        return getDefaultTokens();</span>
+    }
+
+    @Override
+    public int[] getRequiredTokens() {
+<span class="fc" id="L76">        return getDefaultTokens();</span>
+    }
+
+    @Override
+    public void beginTree(DetailAST rootAST) {
+<span class="fc" id="L81">        operatorCount = 0;</span>
+<span class="fc" id="L82">        distinctOperators.clear();</span>
+<span class="fc" id="L83">    }</span>
+
+    @Override
+    public void visitToken(DetailAST ast) {
+<span class="fc bfc" id="L87" title="All 2 branches covered.">        if (ast.getType() == TokenTypes.STAR</span>
+<span class="fc bfc" id="L88" title="All 2 branches covered.">                &amp;&amp; ast.getParent() != null</span>
+<span class="fc bfc" id="L89" title="All 2 branches covered.">                &amp;&amp; ast.getParent().getType() == TokenTypes.DOT) {</span>
+<span class="fc" id="L90">            return;</span>
+        }
+
+<span class="fc" id="L93">        operatorCount++;</span>
+<span class="fc" id="L94">        distinctOperators.add(ast.getType());</span>
+<span class="fc" id="L95">    }</span>
+
+    public int getOperatorCount() {
+<span class="fc" id="L98">        return operatorCount;</span>
+    }
+
+    public int getDistinctOperatorCount() {
+<span class="fc" id="L102">        return distinctOperators.size();</span>
+    }
+
+    @Override
+    public void finishTree(DetailAST rootAST) {
+<span class="fc" id="L107">        log(1, &quot;operator.count&quot;, operatorCount);</span>
+<span class="fc" id="L108">        log(1, &quot;distinct.operator.count&quot;, distinctOperators.size());</span>
+<span class="fc" id="L109">    }</span>
+    }
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

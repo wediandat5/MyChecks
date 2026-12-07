@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AntiHungarianCheck.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Del1</a> &gt; <a href="index.source.html" class="el_package">edu.wsu.checks</a> &gt; <span class="el_source">AntiHungarianCheck.java</span></div><h1>AntiHungarianCheck.java</h1><pre class="source lang-java linenums">package edu.wsu.checks; //update this to your package name
+ 
+import com.puppycrawl.tools.checkstyle.api.*;
+import java.util.regex.Pattern;
+ 
+<span class="fc" id="L6">public class AntiHungarianCheck extends AbstractCheck {</span>
+
+//mVariable, mAge, mStudentID
+ 
+    private static final String CATCH_MSG = &quot;Hungarian notation belongs in the 90's. &quot; +
+                                            &quot;Don't prefix member variables with 'm'. &quot; +
+                                            &quot;Use your IDE's shiny colors. Culprit was: &quot;;
+ 
+<span class="fc" id="L14">    private final HungarianNotationMemberDetector detector = new HungarianNotationMemberDetector();</span>
+ 
+    @Override
+    public int[] getDefaultTokens() {
+<span class="fc" id="L18">        return new int[] {TokenTypes.VARIABLE_DEF};</span>
+    }
+ 
+    @Override
+    public void visitToken(DetailAST aAST) {
+<span class="fc" id="L23">        String variableName = findVariableName(aAST);</span>
+<span class="fc bfc" id="L24" title="All 4 branches covered.">        if (itsAFieldVariable(aAST) &amp;&amp; detector.detectsNotation(variableName)) {</span>
+<span class="fc" id="L25">            reportStyleError(aAST, variableName);</span>
+        }
+<span class="fc" id="L27">    }</span>
+ 
+    private String findVariableName(DetailAST aAST) {
+<span class="fc" id="L30">        DetailAST identifier = aAST.findFirstToken(TokenTypes.IDENT);</span>
+<span class="fc" id="L31">        return identifier.getText();</span>
+    }
+ 
+    private boolean itsAFieldVariable(DetailAST aAST) {
+<span class="fc bfc" id="L35" title="All 2 branches covered.">        return aAST.getParent().getType() == TokenTypes.OBJBLOCK;</span>
+    }
+ 
+    private void reportStyleError(DetailAST aAST, String variableName) {
+<span class="fc" id="L39">    	log(aAST.getLineNo(), &quot;{0}{1} TH&quot;, CATCH_MSG, variableName);</span>
+<span class="fc" id="L40">    }</span>
+
+	@Override
+	public int[] getAcceptableTokens() {
+		// TODO Auto-generated method stub
+<span class="fc" id="L45">		return new int[] {TokenTypes.VARIABLE_DEF}; </span>
+	}
+
+	@Override
+	public int[] getRequiredTokens() {
+		// TODO Auto-generated method stub
+<span class="fc" id="L51">		return new int[0];</span>
+	}
+ 
+}
+
+<span class="fc" id="L56">class HungarianNotationMemberDetector {</span>
+ 
+<span class="fc" id="L58">    private Pattern pattern = Pattern.compile(&quot;m[A-Z0-9].*&quot;);</span>
+ 
+    public boolean detectsNotation(String variableName) {
+<span class="fc" id="L61">        return pattern.matcher(variableName).matches();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

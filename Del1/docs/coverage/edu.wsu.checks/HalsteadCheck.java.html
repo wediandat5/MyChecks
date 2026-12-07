@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HalsteadCheck.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Del1</a> &gt; <a href="index.source.html" class="el_package">edu.wsu.checks</a> &gt; <span class="el_source">HalsteadCheck.java</span></div><h1>HalsteadCheck.java</h1><pre class="source lang-java linenums">
+package edu.wsu.checks;
+
+import java.util.stream.IntStream;
+
+import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
+import com.puppycrawl.tools.checkstyle.api.DetailAST;
+
+<span class="fc" id="L9">public class HalsteadCheck extends AbstractCheck {</span>
+
+<span class="fc" id="L11">    private final OperatorCountCheck operatorCheck =</span>
+            new OperatorCountCheck();
+
+<span class="fc" id="L14">    private final OperandCountCheck operandCheck =</span>
+            new OperandCountCheck();
+
+    @Override
+    public int[] getDefaultTokens() {
+<span class="fc" id="L19">        return IntStream.concat(</span>
+<span class="fc" id="L20">                IntStream.of(operatorCheck.getDefaultTokens()),</span>
+<span class="fc" id="L21">                IntStream.of(operandCheck.getDefaultTokens()))</span>
+<span class="fc" id="L22">                .distinct()</span>
+<span class="fc" id="L23">                .toArray();</span>
+    }
+
+    @Override
+    public int[] getAcceptableTokens() {
+<span class="fc" id="L28">        return getDefaultTokens();</span>
+    }
+
+    @Override
+    public int[] getRequiredTokens() {
+<span class="fc" id="L33">        return getDefaultTokens();</span>
+    }
+
+    @Override
+    public void beginTree(DetailAST rootAST) {
+<span class="fc" id="L38">        operatorCheck.beginTree(rootAST);</span>
+<span class="fc" id="L39">        operandCheck.beginTree(rootAST);</span>
+<span class="fc" id="L40">    }</span>
+
+    @Override
+    public void visitToken(DetailAST ast) {
+<span class="fc" id="L44">        int type = ast.getType();</span>
+
+<span class="fc" id="L46">        if (IntStream.of(operatorCheck.getDefaultTokens())</span>
+<span class="fc bfc" id="L47" title="All 4 branches covered.">                .anyMatch(token -&gt; token == type)) {</span>
+<span class="fc" id="L48">            operatorCheck.visitToken(ast);</span>
+        }
+
+<span class="fc" id="L51">        if (IntStream.of(operandCheck.getDefaultTokens())</span>
+<span class="fc bfc" id="L52" title="All 4 branches covered.">                .anyMatch(token -&gt; token == type)) {</span>
+<span class="fc" id="L53">            operandCheck.visitToken(ast);</span>
+        }
+<span class="fc" id="L55">    }</span>
+
+    public int getHalsteadLength() {
+<span class="fc" id="L58">        return operatorCheck.getOperatorCount()</span>
+<span class="fc" id="L59">                + operandCheck.getOperandCount();</span>
+    }
+
+    public int getHalsteadVocabulary() {
+<span class="fc" id="L63">        return operatorCheck.getDistinctOperatorCount()</span>
+<span class="fc" id="L64">                + operandCheck.getDistinctOperandCount();</span>
+    }
+
+    public double getHalsteadVolume() {
+<span class="fc" id="L68">        int vocabulary = getHalsteadVocabulary();</span>
+
+<span class="fc bfc" id="L70" title="All 2 branches covered.">        if (vocabulary == 0) {</span>
+<span class="fc" id="L71">            return 0.0;</span>
+        }
+
+<span class="fc" id="L74">        return getHalsteadLength()</span>
+<span class="fc" id="L75">                * (Math.log(vocabulary) / Math.log(2));</span>
+    }
+
+    @Override
+    public void finishTree(DetailAST rootAST) {
+<span class="fc" id="L80">        log(1, &quot;halstead.length&quot;, getHalsteadLength());</span>
+
+<span class="fc" id="L82">        log(1, &quot;halstead.volume&quot;,</span>
+<span class="fc" id="L83">                String.format(java.util.Locale.ROOT,</span>
+<span class="fc" id="L84">                        &quot;%.2f&quot;, getHalsteadVolume()));</span>
+<span class="fc" id="L85">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
