@@ -1,4 +1,6 @@
 package edu.wsu.checks;
+import java.util.HashSet;
+import java.util.Set;
 
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
@@ -6,7 +8,8 @@ import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 
 public class OperatorCountCheck extends AbstractCheck {
 
-    private int operatorCount;
+	private int operatorCount;
+	private final Set<Integer> distinctOperators = new HashSet<>();
 
     @Override
     public int[] getDefaultTokens() {
@@ -76,6 +79,7 @@ public class OperatorCountCheck extends AbstractCheck {
     @Override
     public void beginTree(DetailAST rootAST) {
         operatorCount = 0;
+        distinctOperators.clear();
     }
 
     @Override
@@ -87,10 +91,20 @@ public class OperatorCountCheck extends AbstractCheck {
         }
 
         operatorCount++;
+        distinctOperators.add(ast.getType());
+    }
+
+    public int getOperatorCount() {
+        return operatorCount;
+    }
+
+    public int getDistinctOperatorCount() {
+        return distinctOperators.size();
     }
 
     @Override
     public void finishTree(DetailAST rootAST) {
         log(1, "operator.count", operatorCount);
+        log(1, "distinct.operator.count", distinctOperators.size());
     }
-}
+    }

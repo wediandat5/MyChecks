@@ -30,6 +30,9 @@
         <module name="edu.wsu.checks.AntiHungarianCheck">
             <property name="severity" value="warning"/>
         </module>
+        <module name="edu.wsu.checks.HalsteadCheck">
+            <property name="severity" value="info"/>
+        </module>
 
     </module>
 </module>
