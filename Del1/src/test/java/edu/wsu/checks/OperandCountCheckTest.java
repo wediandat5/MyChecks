@@ -169,13 +169,10 @@ class OperandCountCheckTest {
 
 	@Test
 	void testFinishTree() {
-		doNothing().when(check).log(1, "operand.count", 0);
+	    doNothing().when(check).log(1, "operand.count", 0);
 
-		doNothing().when(check).log(1, "distinct.operand.count", 0);
+	    check.finishTree(null);
 
-		check.finishTree(null);
-
-		verify(check).log(1, "operand.count", 0);
-		verify(check).log(1, "distinct.operand.count", 0);
+	    verify(check).log(1, "operand.count", 0);
 	}
 }

@@ -86,7 +86,6 @@ public class OperandCountCheck extends AbstractCheck {
 
 	@Override
 	public void finishTree(DetailAST rootAST) {
-		log(1, "operand.count", operandCount);
-		log(1, "distinct.operand.count", distinctOperands.size());
+	    log(1, "operand.count", operandCount);
 	}
 }

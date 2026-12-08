@@ -131,13 +131,10 @@ class OperatorCountCheckTest {
 
 	@Test
 	void testFinishTree() {
-		doNothing().when(check).log(1, "operator.count", 0);
+	    doNothing().when(check).log(1, "operator.count", 0);
 
-		doNothing().when(check).log(1, "distinct.operator.count", 0);
+	    check.finishTree(null);
 
-		check.finishTree(null);
-
-		verify(check).log(1, "operator.count", 0);
-		verify(check).log(1, "distinct.operator.count", 0);
+	    verify(check).log(1, "operator.count", 0);
 	}
 }

@@ -105,6 +105,5 @@ public class OperatorCountCheck extends AbstractCheck {
     @Override
     public void finishTree(DetailAST rootAST) {
         log(1, "operator.count", operatorCount);
-        log(1, "distinct.operator.count", distinctOperators.size());
     }
     }

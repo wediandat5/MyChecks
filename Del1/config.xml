@@ -5,13 +5,24 @@
 
 <module name="Checker">
     <module name="TreeWalker">
+
         <module name="edu.wsu.checks.ExpressionCountCheck">
             <property name="severity" value="info"/>
         </module>
+
         <module name="edu.wsu.checks.OperandCountCheck">
             <property name="severity" value="info"/>
         </module>
+
         <module name="edu.wsu.checks.OperatorCountCheck">
+            <property name="severity" value="info"/>
+        </module>
+
+        <module name="edu.wsu.checks.DistinctOperandCountCheck">
+            <property name="severity" value="info"/>
+        </module>
+
+        <module name="edu.wsu.checks.DistinctOperatorCountCheck">
             <property name="severity" value="info"/>
         </module>
 
@@ -27,11 +38,16 @@
             <property name="severity" value="info"/>
         </module>
 
+        <module name="edu.wsu.checks.HalsteadLengthCheck">
+            <property name="severity" value="info"/>
+        </module>
+
+        <module name="edu.wsu.checks.HalsteadVolumeCheck">
+            <property name="severity" value="info"/>
+        </module>
+
         <module name="edu.wsu.checks.AntiHungarianCheck">
             <property name="severity" value="warning"/>
-        </module>
-        <module name="edu.wsu.checks.HalsteadCheck">
-            <property name="severity" value="info"/>
         </module>
 
     </module>
