@@ -50,3 +50,7 @@ anti-hungarian/MultipleInvalidFields.java,AntiHungarian,3
 anti-hungarian/LocalVariable.java,AntiHungarian,0
 anti-hungarian/LowercaseField.java,AntiHungarian,0
 anti-hungarian/NumericPrefix.java,AntiHungarian,1
+loops/EnhancedFor.java,LoopCount,1
+operators/UnaryOperators.java,OperatorCount,3
+distinct-operators/NoDistinctOperators.java,DistinctOperatorCount,0
+anti-hungarian/NestedField.java,AntiHungarian,1
