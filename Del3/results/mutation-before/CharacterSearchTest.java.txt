@@ -1,0 +1,15 @@
+package edu.wsu.mutation;
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class CharacterSearchTest {
+
+    private final CharacterSearch search =
+        new CharacterSearch();
+
+    @Test
+    public void testCharacterExists() {
+        assertTrue(search.containsCharacter("Booke", 'e'));
+    }
+}
