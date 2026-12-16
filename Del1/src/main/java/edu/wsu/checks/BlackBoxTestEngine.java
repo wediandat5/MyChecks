@@ -15,76 +15,62 @@ import com.puppycrawl.tools.checkstyle.api.AutomaticBean.OutputStreamOptions;
 
 public class BlackBoxTestEngine {
 
-    public static void main(String[] args) throws Exception {
+	public static void main(String[] args) throws Exception {
 
-        Path config = Path.of("config.xml");
+		Path config = Path.of("config.xml");
 
-        Path testFolder = args.length > 0
-                ? Path.of(args[0])
-                : Path.of("../Del3/blackbox-tests");
+		Path testFolder = args.length > 0 ? Path.of(args[0]) : Path.of("../Del3/blackbox-tests");
 
-        if (!Files.exists(config)) {
-            throw new IllegalArgumentException(
-                    "Configuration file not found.");
-        }
+		if (!Files.exists(config)) {
+			throw new IllegalArgumentException("Configuration file not found.");
+		}
 
-        if (!Files.isDirectory(testFolder)) {
-            throw new IllegalArgumentException(
-                    "Black-box test folder not found.");
-        }
+		if (!Files.isDirectory(testFolder)) {
+			throw new IllegalArgumentException("Black-box test folder not found.");
+		}
 
-        List<Path> testFiles;
+		List<Path> testFiles;
 
-        try (Stream<Path> paths = Files.walk(testFolder)) {
-            testFiles = paths
-                    .filter(Files::isRegularFile)
-                    .filter(path -> path.toString().endsWith(".java"))
-                    .sorted()
-                    .toList();
-        }
+		try (Stream<Path> paths = Files.walk(testFolder)) {
+			testFiles = paths.filter(Files::isRegularFile).filter(path -> path.toString().endsWith(".java")).sorted()
+					.toList();
+		}
 
-        if (testFiles.isEmpty()) {
-            throw new IllegalStateException(
-                    "No Java test files found.");
-        }
+		if (testFiles.isEmpty()) {
+			throw new IllegalStateException("No Java test files found.");
+		}
 
-        Configuration configuration =
-                ConfigurationLoader.loadConfiguration(
-                        config.toAbsolutePath().toString(),
-                        new PropertiesExpander(System.getProperties()),
-                        ConfigurationLoader.IgnoredModulesOptions.EXECUTE);
+		Configuration configuration = ConfigurationLoader.loadConfiguration(config.toAbsolutePath().toString(),
+				new PropertiesExpander(System.getProperties()), ConfigurationLoader.IgnoredModulesOptions.EXECUTE);
 
-        Checker checker = new Checker();
+		Checker checker = new Checker();
 
-        try {
-            checker.setModuleClassLoader(
-                    BlackBoxTestEngine.class.getClassLoader());
+		try {
+			checker.setModuleClassLoader(BlackBoxTestEngine.class.getClassLoader());
 
-            checker.configure(configuration);
+			checker.configure(configuration);
 
-            checker.addListener(new DefaultLogger(
-                    System.out, OutputStreamOptions.NONE));
+			checker.addListener(new DefaultLogger(System.out, OutputStreamOptions.NONE));
 
-            System.out.println("================================");
-            System.out.println("DELIVERABLE 3 BLACK BOX TESTING");
-            System.out.println("================================");
+			System.out.println("================================");
+			System.out.println("DELIVERABLE 3 BLACK BOX TESTING");
+			System.out.println("================================");
 
-            for (Path file : testFiles) {
+			for (Path file : testFiles) {
 
-                System.out.println("\nTesting: " + file);
-                System.out.println("--------------------------------");
+				System.out.println("\nTesting: " + file);
+				System.out.println("--------------------------------");
 
-                checker.process(List.of(file.toFile()));
-            }
+				checker.process(List.of(file.toFile()));
+			}
 
-            System.out.println("\n================================");
-            System.out.println("Total Java files tested: "
-                    + testFiles.size());
-            System.out.println("Testing completed.");
-            System.out.println("================================");
+			System.out.println("\n================================");
+			System.out.println("Total Java files tested: " + testFiles.size());
+			System.out.println("Testing completed.");
+			System.out.println("================================");
 
-        } finally {
-            checker.destroy();
-        }
-    }
+		} finally {
+			checker.destroy();
+		}
+	}
 }
