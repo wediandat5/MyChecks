@@ -1,0 +1,124 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24904 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------------------< edu.wsu:Del1 >----------------------------
+[INFO] Building Del1 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.13:prepare-agent (prepare-agent) @ Del1 ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] argLine set to -javaagent:C:\\Users\\habte\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.13\\org.jacoco.agent-0.8.13-runtime.jar=destfile=C:\\Users\\habte\\OneDrive\\Desktop\\cpts-422\\MyChecks\\Del1\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ Del1 ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ Del1 ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- exec:3.5.0:java (default-cli) @ Del1 ---
+[INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+================================
+DELIVERABLE 3 BLACK BOX TESTING
+================================
+
+Testing: ..\Del3\blackbox-tests\loops\DoWhileLoop.java
+--------------------------------
+Starting audit...
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\DoWhileLoop.java:1: Comment count: 0 TH [CommentCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\DoWhileLoop.java:1: Comment line count: 0 TH [CommentLineCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\DoWhileLoop.java:1: Distinct operand count: 3 TH [DistinctOperandCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\DoWhileLoop.java:1: Distinct operator count: 3 TH [DistinctOperatorCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\DoWhileLoop.java:1: Expression count: 3 TH [ExpressionCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\DoWhileLoop.java:1: Halstead Length: 8 TH [HalsteadLength]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\DoWhileLoop.java:1: Halstead Volume: 20.68 TH [HalsteadVolume]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\DoWhileLoop.java:1: Loop count: 1 TH [LoopCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\DoWhileLoop.java:1: Operand count: 5 TH [OperandCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\DoWhileLoop.java:1: Operator count: 3 TH [OperatorCount]
+Audit done.
+
+Testing: ..\Del3\blackbox-tests\loops\FakeLoops.java
+--------------------------------
+Starting audit...
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\FakeLoops.java:1: Comment count: 2 TH [CommentCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\FakeLoops.java:1: Comment line count: 5 TH [CommentLineCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\FakeLoops.java:1: Distinct operand count: 5 TH [DistinctOperandCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\FakeLoops.java:1: Distinct operator count: 1 TH [DistinctOperatorCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\FakeLoops.java:1: Expression count: 3 TH [ExpressionCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\FakeLoops.java:1: Halstead Length: 7 TH [HalsteadLength]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\FakeLoops.java:1: Halstead Volume: 18.09 TH [HalsteadVolume]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\FakeLoops.java:1: Loop count: 0 TH [LoopCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\FakeLoops.java:1: Operand count: 6 TH [OperandCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\FakeLoops.java:1: Operator count: 1 TH [OperatorCount]
+Audit done.
+
+Testing: ..\Del3\blackbox-tests\loops\ForLoop.java
+--------------------------------
+Starting audit...
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\ForLoop.java:1: Comment count: 0 TH [CommentCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\ForLoop.java:1: Comment line count: 0 TH [CommentLineCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\ForLoop.java:1: Distinct operand count: 6 TH [DistinctOperandCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\ForLoop.java:1: Distinct operator count: 3 TH [DistinctOperatorCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\ForLoop.java:1: Expression count: 5 TH [ExpressionCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\ForLoop.java:1: Halstead Length: 12 TH [HalsteadLength]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\ForLoop.java:1: Halstead Volume: 38.04 TH [HalsteadVolume]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\ForLoop.java:1: Loop count: 1 TH [LoopCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\ForLoop.java:1: Operand count: 9 TH [OperandCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\ForLoop.java:1: Operator count: 3 TH [OperatorCount]
+Audit done.
+
+Testing: ..\Del3\blackbox-tests\loops\NestedLoops.java
+--------------------------------
+Starting audit...
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\NestedLoops.java:1: Comment count: 0 TH [CommentCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\NestedLoops.java:1: Comment line count: 0 TH [CommentLineCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\NestedLoops.java:1: Distinct operand count: 9 TH [DistinctOperandCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\NestedLoops.java:1: Distinct operator count: 6 TH [DistinctOperatorCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\NestedLoops.java:1: Expression count: 13 TH [ExpressionCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\NestedLoops.java:1: Halstead Length: 35 TH [HalsteadLength]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\NestedLoops.java:1: Halstead Volume: 136.74 TH [HalsteadVolume]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\NestedLoops.java:1: Loop count: 4 TH [LoopCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\NestedLoops.java:1: Operand count: 23 TH [OperandCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\NestedLoops.java:1: Operator count: 12 TH [OperatorCount]
+Audit done.
+
+Testing: ..\Del3\blackbox-tests\loops\NoLoops.java
+--------------------------------
+Starting audit...
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\NoLoops.java:1: Comment count: 0 TH [CommentCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\NoLoops.java:1: Comment line count: 0 TH [CommentLineCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\NoLoops.java:1: Distinct operand count: 7 TH [DistinctOperandCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\NoLoops.java:1: Distinct operator count: 2 TH [DistinctOperatorCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\NoLoops.java:1: Expression count: 4 TH [ExpressionCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\NoLoops.java:1: Halstead Length: 12 TH [HalsteadLength]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\NoLoops.java:1: Halstead Volume: 38.04 TH [HalsteadVolume]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\NoLoops.java:1: Loop count: 0 TH [LoopCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\NoLoops.java:1: Operand count: 9 TH [OperandCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\NoLoops.java:1: Operator count: 3 TH [OperatorCount]
+Audit done.
+
+Testing: ..\Del3\blackbox-tests\loops\WhileLoop.java
+--------------------------------
+Starting audit...
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\WhileLoop.java:1: Comment count: 0 TH [CommentCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\WhileLoop.java:1: Comment line count: 0 TH [CommentLineCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\WhileLoop.java:1: Distinct operand count: 3 TH [DistinctOperandCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\WhileLoop.java:1: Distinct operator count: 3 TH [DistinctOperatorCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\WhileLoop.java:1: Expression count: 3 TH [ExpressionCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\WhileLoop.java:1: Halstead Length: 8 TH [HalsteadLength]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\WhileLoop.java:1: Halstead Volume: 20.68 TH [HalsteadVolume]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\WhileLoop.java:1: Loop count: 1 TH [LoopCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\WhileLoop.java:1: Operand count: 5 TH [OperandCount]
+[INFO] C:\Users\habte\OneDrive\Desktop\cpts-422\MyChecks\Del1\..\Del3\blackbox-tests\loops\WhileLoop.java:1: Operator count: 3 TH [OperatorCount]
+Audit done.
+
+================================
+Total Java files tested: 6
+Testing completed.
+================================
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.068 s
+[INFO] Finished at: 2026-12-15T17:07:30-08:00
+[INFO] ------------------------------------------------------------------------
